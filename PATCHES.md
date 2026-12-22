@@ -40,14 +40,22 @@ are not shipped.
 - **libc++.** `ncurses/loadscreen.cpp` includes `<algorithm>` for
   `std::sort`, which libstdc++ supplied through other headers but LLVM's
   libc++ (macOS) does not.
+- **The ncurses edition on Windows.** Upstream's `CMakeLists.txt` set
+  `NCURSES_ENABLED` off on Windows; it is an option there now, still off
+  by default, and our build turns it on (and WinForms off).
+  `ncurses/pq2ncurses.cpp` clears `TERM` before `initscr()` on Windows:
+  ncurses uses its Windows console driver only without one.
 - `asciiverse/build.sh` configures with Qt and GTK off and copies the
-  program to `out/pq2`; `STATIC=1` links `libncursesw.a`, `libz.a` and the
+  program to `out/pq2` (`out/pq2.exe` on Windows); `STATIC=1` links `libncursesw.a`, `libz.a` and the
   C++ library statically (Alpine). `asciiverse/package.sh` packs
   `dist/pq2-<target>.tar.gz` from `asciiverse/archive/pq2.txt`.
   `.github/workflows/release.yml` builds static musl Linux (x86_64,
   aarch64) and macOS (x86_64, arm64, for macOS 13.3 and later, where
-  Apple's C++ library has everything `std::format` needs) on a tag. No Windows build:
-  upstream turns the ncurses edition off on Windows. Upstream's own
+  Apple's C++ library has everything `std::format` needs; both built on
+  the Intel runner) and Windows x64 and ARM64 (from 2025.0-av.3: the
+  ncurses edition in MSYS2 with clang, against MSYS2's ncurses, which
+  draws in the console through its own Windows driver, and zlib, both
+  linked statically; `-Wno-error` there only) on a tag. Upstream's own
   workflows run only on pushes to `master`, so they stay as they are.
 
 ## Files
@@ -55,7 +63,8 @@ are not shipped.
 - **Saved games in the player's data folder.** A new character was saved
   as `<name>.pq2` in whatever folder the game was started from, and Load
   Game opened on that folder. Both now use `pq2/` under
-  `$XDG_DATA_HOME`, else `~/.local/share/pq2`, made on first use
+  `$XDG_DATA_HOME`, else `~/.local/share/pq2` (`%APPDATA%\pq2` on
+  Windows), made on first use
   (`utils/datadir.cpp`); the current folder is the fallback when it
   cannot be made. Load Game can still browse elsewhere.
 - A save named on the command line is used as given; a bare name that is

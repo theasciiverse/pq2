@@ -1,5 +1,6 @@
 #include "pq2ncurses.hpp"
 #include <ncurses.h>
+#include <cstdlib>
 #include <iostream>
 #include "mainmenu.hpp"
 #include "charactercreator.hpp"
@@ -19,6 +20,11 @@ NCursesGUI::NCursesGUI(const std::shared_ptr<Game> &game) : GUI(game), screen_wi
         HandleMessage(message);
     };
     setlocale(LC_ALL, "");
+#ifdef _WIN32
+    // Asciiverse: ncurses draws in the Windows console through its own
+    // console driver only while TERM is unset
+    _putenv("TERM=");
+#endif
     initscr();
     cbreak();
     noecho();

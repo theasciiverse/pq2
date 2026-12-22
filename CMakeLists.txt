@@ -24,7 +24,9 @@ add_subdirectory(gui)
 if(${CMAKE_SYSTEM_NAME} MATCHES "Windows")
     option(WINFORMS_ENABLED "Enable native Windows interface" ON)
     set(COCOA_ENABLED OFF)
-    set(NCURSES_ENABLED OFF)
+    # Asciiverse: an option here too (default off, as upstream had it), so
+    # the console edition can be built with MSYS2's ncurses
+    option(NCURSES_ENABLED "Enable NCurses interface" OFF)
 elseif(${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
     option(COCOA_ENABLED "Enable native MacOS interface" ON)
     option(NCURSES_ENABLED "Enable NCurses interface" ON)
