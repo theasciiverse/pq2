@@ -25,12 +25,11 @@ if [ -n "${STATIC:-}" ]; then
 fi
 if [ -n "${MSYSTEM:-}" ]; then
   # Windows (MSYS2): the console edition against MSYS2's ncurses (its own
-  # Windows console driver) and zlib, both linked statically; upstream's
-  # -Werror is relaxed here only, for warnings from MinGW's headers
+  # Windows console driver) and zlib, both linked statically
   p=$(cygpath -m "$MINGW_PREFIX")
   set -- "$@" -G Ninja -DWINFORMS_ENABLED=OFF \
     -DNCURSES_LIBRARY="$p/lib/libncursesw.a" -DZLIB_LIBRARY="$p/lib/libz.a" \
-    -DCMAKE_CXX_FLAGS="-I$p/include/ncursesw -DNCURSES_STATIC -Wno-error" \
+    -DCMAKE_CXX_FLAGS="-I$p/include/ncursesw -DNCURSES_STATIC" \
     -DCMAKE_EXE_LINKER_FLAGS="-static -s"
 fi
 rm -rf "$build" && mkdir -p out

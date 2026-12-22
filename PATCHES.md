@@ -45,6 +45,8 @@ are not shipped.
   by default, and our build turns it on (and WinForms off).
   `ncurses/pq2ncurses.cpp` clears `TERM` before `initscr()` on Windows:
   ncurses uses its Windows console driver only without one.
+  `ncurses/gamescreen.cpp` hands `%lc` a `wint_t`, as the format wants
+  (an `int` there is an error under `-Werror` where `wint_t` is 16 bits).
 - `asciiverse/build.sh` configures with Qt and GTK off and copies the
   program to `out/pq2` (`out/pq2.exe` on Windows); `STATIC=1` links `libncursesw.a`, `libz.a` and the
   C++ library statically (Alpine). `asciiverse/package.sh` packs
@@ -55,7 +57,7 @@ are not shipped.
   the Intel runner) and Windows x64 and ARM64 (from 2025.0-av.3: the
   ncurses edition in MSYS2 with clang, against MSYS2's ncurses, which
   draws in the console through its own Windows driver, and zlib, both
-  linked statically; `-Wno-error` there only) on a tag. Upstream's own
+  linked statically) on a tag. Upstream's own
   workflows run only on pushes to `master`, so they stay as they are.
 
 ## Files

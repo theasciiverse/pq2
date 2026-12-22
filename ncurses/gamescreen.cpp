@@ -22,7 +22,7 @@ void GameScreen::ShowProgress(const int line, const T progress_current, const T 
     const int full_progress = static_cast<int>(progress / characters.size());
     const int remaining_progress = static_cast<int>(progress) % static_cast<int>(characters.size());
     const auto progress_str = std::wstring(full_progress, 0x2588) + characters[remaining_progress];
-    mvwprintw(win, line, LEFT, "%lc", 0x258F);
+    mvwprintw(win, line, LEFT, "%lc", static_cast<wint_t>(0x258F));
     mvwprintw(win, line, LEFT, "%ls", progress_str.c_str());
     if (show_progress_labels) {
         CenterAlign(win, std::to_string(static_cast<int>(std::round(base_progress * 100))) + "%", 40, line);
